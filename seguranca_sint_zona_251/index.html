@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c3d1d87f5fa2dd7b0021bf17c6fbcc26 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c3d1d87f5fa2dd7b0021bf17c6fbcc26" ></div>
+        
+    
+        <style>
+          #legend-ideal {
+            position: fixed;
+            bottom: 28px;
+            left: 24px;
+            z-index: 9999;
+            background: rgba(255,255,255,0.98);
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font: 600 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+            color: #222;
+            box-shadow: 0 6px 18px rgba(0,0,0,.15);
+            backdrop-filter: blur(2px);
+          }
+          #legend-ideal .title { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+          #legend-ideal .item { display:flex; align-items:center; gap:10px; margin:4px 0; font-weight:500; }
+          #legend-ideal .swatch {
+            width:16px; height:16px; border-radius:3px;
+            border:2px solid #2b2b2b;
+            flex:0 0 16px;
+          }
+          #legend-ideal .swatch.ideal { background:#2ca25f; }
+          #legend-ideal .swatch.sub   { background:#3182bd; }
+        </style>
+        <div id="legend-ideal">
+          <div class="title">Áreas-alvo</div>
+          <div class="item"><span class="swatch ideal"></span><span>Ideal</span></div>
+          <div class="item"><span class="swatch sub"></span><span>Sub-ideal</span></div>
+        </div>
+        
+</body>
+<script>
+    
+    
+            var map_c3d1d87f5fa2dd7b0021bf17c6fbcc26 = L.map(
+                "map_c3d1d87f5fa2dd7b0021bf17c6fbcc26",
+                {
+                    center: [-23.557710252698964, -46.69187905454469],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 12,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b13256ee03c32c29468130994235482b = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca target=\"_blank\" href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca target=\"_blank\" href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_c3d1d87f5fa2dd7b0021bf17c6fbcc26);
+        
+    
+        function geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#111111", "fillColor": "#3182bd", "fillOpacity": 0.85, "weight": 1.8};
+            }
+        }
+
+        function geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_onEachFeature(feature, layer) {
+            layer.on({
+            });
+        };
+        var geo_json_c548c0e2d4af7bb9d6af875e67cea8f8 = L.geoJson(null, {
+                onEachFeature: geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_onEachFeature,
+            
+                style: geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_styler,
+        });
+
+        function geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_add (data) {
+            geo_json_c548c0e2d4af7bb9d6af875e67cea8f8
+                .addData(data)
+                .addTo(map_c3d1d87f5fa2dd7b0021bf17c6fbcc26);
+        }
+            geo_json_c548c0e2d4af7bb9d6af875e67cea8f8_add({"features": [{"geometry": {"coordinates": [[[-46.711480999999935, -23.54213199999998], [-46.71153099999998, -23.542565999999965], [-46.712053999999966, -23.544566999999972], [-46.71361099999996, -23.545920999999964], [-46.714579999999955, -23.544861999999966], [-46.71531399999998, -23.54388199999994], [-46.714133999999945, -23.54252699999995], [-46.71337599999998, -23.54147999999998], [-46.71252399999997, -23.539801999999952], [-46.712162999999975, -23.53974599999998], [-46.71160299999997, -23.542120999999952], [-46.711480999999935, -23.54213199999998]]], "type": "Polygon"}, "id": "200", "properties": {"CD_setor": 355030802000070, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 251, "Subideal_azul": true, "Valor": 0.1080788387430886}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c548c0e2d4af7bb9d6af875e67cea8f8.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature=>typeof(feature)=='object' ? JSON.stringify(feature) : feature;
+    let fields = ["CD_setor", "NR_ZONA_SETOR", "NM_BAIRRO", "Valor", "Classe_Quartil"];
+    let aliases = ["Setor:", "Zona:", "Bairro:", "Valor m\u00e9dio:", "Quartil:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{"className": "foliumtooltip", "sticky": true});
+                     
+    
+    geo_json_c548c0e2d4af7bb9d6af875e67cea8f8.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature=>typeof(feature)=='object' ? JSON.stringify(feature) : feature;
+    let fields = ["CD_setor", "NR_ZONA_SETOR", "NM_BAIRRO", "Valor", "Classe_Quartil"];
+    let aliases = ["Setor:", "Zona:", "Bairro:", "Valor m\u00e9dio:", "Quartil:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{"className": "foliumpopup", "maxWidth": 800});
+                     
+    
+            map_c3d1d87f5fa2dd7b0021bf17c6fbcc26.fitBounds(
+                [[-23.545920999999964, -46.71531399999998], [-23.53974599999998, -46.711480999999935]],
+                {}
+            );
+        
+</script>
+</html>

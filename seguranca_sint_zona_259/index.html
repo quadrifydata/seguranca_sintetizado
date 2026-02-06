@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_23c13a41b62d4edd5b13abe8cb2edb50 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_23c13a41b62d4edd5b13abe8cb2edb50" ></div>
+        
+    
+        <style>
+          #legend-ideal {
+            position: fixed;
+            bottom: 28px;
+            left: 24px;
+            z-index: 9999;
+            background: rgba(255,255,255,0.98);
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font: 600 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+            color: #222;
+            box-shadow: 0 6px 18px rgba(0,0,0,.15);
+            backdrop-filter: blur(2px);
+          }
+          #legend-ideal .title { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+          #legend-ideal .item { display:flex; align-items:center; gap:10px; margin:4px 0; font-weight:500; }
+          #legend-ideal .swatch {
+            width:16px; height:16px; border-radius:3px;
+            border:2px solid #2b2b2b;
+            flex:0 0 16px;
+          }
+          #legend-ideal .swatch.ideal { background:#2ca25f; }
+          #legend-ideal .swatch.sub   { background:#3182bd; }
+        </style>
+        <div id="legend-ideal">
+          <div class="title">Áreas-alvo</div>
+          <div class="item"><span class="swatch ideal"></span><span>Ideal</span></div>
+          <div class="item"><span class="swatch sub"></span><span>Sub-ideal</span></div>
+        </div>
+        
+</body>
+<script>
+    
+    
+            var map_23c13a41b62d4edd5b13abe8cb2edb50 = L.map(
+                "map_23c13a41b62d4edd5b13abe8cb2edb50",
+                {
+                    center: [-23.607469820073497, -46.63383105370147],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 12,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8345be2de8df82715154d6ede9d8c60b = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca target=\"_blank\" href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca target=\"_blank\" href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_23c13a41b62d4edd5b13abe8cb2edb50);
+        
+    
+        function geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#111111", "fillColor": "#3182bd", "fillOpacity": 0.85, "weight": 1.8};
+            }
+        }
+
+        function geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_onEachFeature(feature, layer) {
+            layer.on({
+            });
+        };
+        var geo_json_164f88fb9a5ff2b8d4d84b29101b8c14 = L.geoJson(null, {
+                onEachFeature: geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_onEachFeature,
+            
+                style: geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_styler,
+        });
+
+        function geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_add (data) {
+            geo_json_164f88fb9a5ff2b8d4d84b29101b8c14
+                .addData(data)
+                .addTo(map_23c13a41b62d4edd5b13abe8cb2edb50);
+        }
+            geo_json_164f88fb9a5ff2b8d4d84b29101b8c14_add({"features": [{"geometry": {"coordinates": [[[-46.62302999999997, -23.599939999999947], [-46.624597999999935, -23.603812999999946], [-46.62420999999995, -23.60391599999997], [-46.62443499999995, -23.604758999999945], [-46.62594199999995, -23.60441499999996], [-46.62481599999995, -23.60181599999993], [-46.623787999999934, -23.59970199999998], [-46.62302999999997, -23.599939999999947]]], "type": "Polygon"}, "id": "6635", "properties": {"CD_setor": 355030827000128, "Classe_Quartil": 4, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1133887466241271}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.62350799999996, -23.60899999999998], [-46.62345899999997, -23.609688999999946], [-46.62470099999996, -23.609811999999977], [-46.62488799999994, -23.60805399999998], [-46.62495699999994, -23.607932999999946], [-46.62455399999993, -23.60811199999995], [-46.62350799999996, -23.60899999999998]]], "type": "Polygon"}, "id": "6712", "properties": {"CD_setor": 355030827000221, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1072990993098608}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.62189399999994, -23.603305999999975], [-46.621973999999966, -23.603879999999947], [-46.62276299999996, -23.60444499999994], [-46.623035999999956, -23.604411999999968], [-46.62347399999993, -23.604094999999973], [-46.624597999999935, -23.603812999999946], [-46.62360199999995, -23.60137899999995], [-46.62189399999994, -23.603305999999975]], [[-46.62259339999997, -23.60389559999993], [-46.622299199999986, -23.60369579999997], [-46.62250209999996, -23.603461099999947], [-46.622816099999966, -23.60369339999994], [-46.62259339999997, -23.60389559999993]]], "type": "Polygon"}, "id": "6763", "properties": {"CD_setor": 355030827000273, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1067995900133439}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.61609299999998, -23.599223999999936], [-46.615805999999964, -23.599850999999944], [-46.61625399999997, -23.599967999999933], [-46.61738399999996, -23.599722999999983], [-46.61723399999994, -23.60060199999998], [-46.61844899999994, -23.60029499999996], [-46.61853199999996, -23.600468999999975], [-46.61940279999993, -23.600270999999964], [-46.61900099999997, -23.59929599999998], [-46.61803599999996, -23.599572999999964], [-46.61750399999994, -23.599231999999972], [-46.61713599999996, -23.598672999999962], [-46.61609299999998, -23.599223999999936]]], "type": "Polygon"}, "id": "6767", "properties": {"CD_setor": 355030827000277, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1075454665816111}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.63431609999998, -23.623018399999978], [-46.63436879999995, -23.623774599999933], [-46.63460859999998, -23.623827499999948], [-46.634646499999974, -23.62466079999996], [-46.63589579999996, -23.624553599999956], [-46.63568509999993, -23.623537599999963], [-46.63611659999998, -23.623527199999955], [-46.636057999999935, -23.62396099999995], [-46.636234799999954, -23.624207599999977], [-46.63626739999995, -23.624529699999982], [-46.636756599999956, -23.62450199999995], [-46.63656329999998, -23.623535799999956], [-46.63637399999993, -23.623362999999983], [-46.636391999999944, -23.622882999999945], [-46.63431609999998, -23.623018399999978]]], "type": "Polygon"}, "id": "22107", "properties": {"CD_setor": 355030877000419, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.107467065025601}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.630789999999934, -23.599711999999954], [-46.630046499999935, -23.59971829999995], [-46.630139499999984, -23.600196799999935], [-46.630092299999944, -23.60032149999995], [-46.62986129999996, -23.60033629999998], [-46.62991409999995, -23.600605799999983], [-46.63021089999995, -23.60060459999994], [-46.63028949999995, -23.600951599999973], [-46.629629499999965, -23.600959899999964], [-46.62976349999997, -23.601627899999983], [-46.630464899999936, -23.601612699999976], [-46.63041069999997, -23.60128499999996], [-46.631456999999955, -23.60029099999997], [-46.63179399999996, -23.60023999999993], [-46.631939999999986, -23.600057999999933], [-46.63195299999995, -23.599696999999935], [-46.630789999999934, -23.599711999999954]]], "type": "Polygon"}, "id": "22207", "properties": {"CD_setor": 355030877000522, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1075398834232488}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.637485399999946, -23.62511779999994], [-46.63784839999994, -23.625129199999947], [-46.637914199999955, -23.624716099999944], [-46.638522499999965, -23.62468039999993], [-46.638517699999966, -23.62461369999994], [-46.638698799999986, -23.624588899999935], [-46.63864979999994, -23.624373299999945], [-46.63757919999995, -23.624439199999983], [-46.637485399999946, -23.62511779999994]]], "type": "Polygon"}, "id": "22292", "properties": {"CD_setor": 355030877000612, "Classe_Quartil": 4, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.1213671010572903}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.634646499999974, -23.62466079999996], [-46.63449269999995, -23.624671399999954], [-46.63437069999998, -23.62546089999995], [-46.63841709999997, -23.626316499999973], [-46.63842979999998, -23.62584769999995], [-46.63767699999994, -23.625910399999952], [-46.63706209999998, -23.62574879999994], [-46.63716519999997, -23.625121899999954], [-46.635940999999946, -23.625201999999945], [-46.635958899999935, -23.625353599999983], [-46.63531489999997, -23.62513789999997], [-46.63520059999996, -23.624594199999933], [-46.634646499999974, -23.62466079999996]]], "type": "Polygon"}, "id": "22293", "properties": {"CD_setor": 355030877000613, "Classe_Quartil": 3, "Ideal_verde": false, "NM_BAIRRO": null, "NR_ZONA_SETOR": 259, "Subideal_azul": true, "Valor": 0.10635509069244}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_164f88fb9a5ff2b8d4d84b29101b8c14.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature=>typeof(feature)=='object' ? JSON.stringify(feature) : feature;
+    let fields = ["CD_setor", "NR_ZONA_SETOR", "NM_BAIRRO", "Valor", "Classe_Quartil"];
+    let aliases = ["Setor:", "Zona:", "Bairro:", "Valor m\u00e9dio:", "Quartil:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{"className": "foliumtooltip", "sticky": true});
+                     
+    
+    geo_json_164f88fb9a5ff2b8d4d84b29101b8c14.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature=>typeof(feature)=='object' ? JSON.stringify(feature) : feature;
+    let fields = ["CD_setor", "NR_ZONA_SETOR", "NM_BAIRRO", "Valor", "Classe_Quartil"];
+    let aliases = ["Setor:", "Zona:", "Bairro:", "Valor m\u00e9dio:", "Quartil:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{"className": "foliumpopup", "maxWidth": 800});
+                     
+    
+            map_23c13a41b62d4edd5b13abe8cb2edb50.fitBounds(
+                [[-23.626316499999973, -46.638698799999986], [-23.598672999999962, -46.615805999999964]],
+                {}
+            );
+        
+</script>
+</html>
